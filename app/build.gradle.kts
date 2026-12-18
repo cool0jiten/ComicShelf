@@ -26,6 +26,11 @@ android {
     buildTypes {
         release {
             optimization {
+                isMinifyEnabled = true
+                isShrinkResources = true
+                ndk {
+                    debugSymbolLevel = "SYMBOL_TABLE" // or "FULL" for larger, fuller symbols
+                }
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
